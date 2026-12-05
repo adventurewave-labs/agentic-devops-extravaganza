@@ -1147,187 +1147,276 @@ pre .dim { color: var(--text-muted); }
 .qs-cmt { color: var(--text-muted); font-style: italic; }
 
 /* =====================================================================
-   WOW DEMO — the cinematic 5-challenge walkthrough
+   REMEDIATION DEMO
    ===================================================================== */
-.wow-section {
-  background: linear-gradient(180deg, var(--bg-0) 0%, #0d0a1f 50%, var(--bg-0) 100%);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
+#remediate-demo {
+  --run-border: #344236;
+  --run-text: #c8d3cf;
+  --run-muted: #aebdb7;
+  --run-clear: #c4ee9e;
+  --run-broken: #ffa186;
+  background: #101a18;
+  border-block: 1px solid var(--run-border);
+  padding-block: clamp(48px, 7vw, 94px);
+  scroll-margin-top: 64px;
 }
-.wow-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 217, 255, 0.06), transparent 70%);
-  pointer-events: none;
+
+#k8sgpt-live {
+  scroll-margin-top: 72px;
 }
-.wow-header {
-  text-align: center;
-  margin-bottom: 48px;
-  position: relative;
-  z-index: 2;
+
+.remediation-overview,
+.remediation-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: clamp(1.35rem, 4vw, 3.5rem);
 }
-.wow-badge {
+
+.remediation-overview {
+  align-items: center;
+}
+
+.remediation-intro h2 {
+  max-width: 12ch;
+  color: #f4f8f3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.6rem, 6vw, 5.3rem);
+  line-height: .98;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.remediation-intro > p {
+  margin-top: 1.1rem;
+  max-width: 59ch;
+  color: var(--run-text);
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.remediation-intro code,
+.remediation-recording code,
+.remediation-health code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+
+.remediation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem 1.25rem;
+  margin-top: 1.4rem;
+}
+
+.remediation-actions a,
+.remediation-media-links a,
+.remediation-intro summary {
+  color: var(--run-clear);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.remediation-actions a,
+.remediation-media-links a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(179, 136, 255, 0.1));
-  border: 1px solid rgba(0, 217, 255, 0.3);
-  border-radius: 100px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--k8sgpt);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 20px;
+  min-height: 44px;
+  gap: .55rem;
 }
-.wow-badge .dot {
-  width: 6px;
-  height: 6px;
-  background: var(--k8sgpt);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--k8sgpt);
-  animation: pulse 2s ease-in-out infinite;
+
+.remediation-actions .remediation-launch {
+  padding: .55rem .85rem .55rem 1rem;
+  border-radius: .4rem;
+  background: var(--run-clear);
+  color: #152119;
+  text-decoration: none;
+  font-weight: 750;
+  transition: background-color 150ms ease-out;
 }
-.wow-header h2 {
+
+.remediation-launch:hover {
+  background: #dcf9bc;
+}
+
+#remediate-demo :is(a, summary, video):focus-visible {
+  outline: 2px solid var(--run-clear);
+  outline-offset: 4px;
+}
+
+.remediation-intro details {
+  margin-top: .75rem;
+  max-width: 62ch;
+  color: var(--run-text);
+  font-size: .91rem;
+}
+
+.remediation-intro summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+}
+
+.remediation-intro details p {
+  padding-top: .4rem;
+}
+
+.remediation-result {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--run-border);
+  border-radius: .9rem;
+  background: #0a120f;
+}
+
+.remediation-result figcaption {
+  color: var(--run-text);
+  font-weight: 650;
+}
+
+.remediation-counts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(.9rem, 2.6vw, 2rem);
+  margin: 1rem 0 0;
+}
+
+.remediation-counts dt {
+  margin-bottom: .35rem;
+  color: var(--run-muted);
+  font-size: .9rem;
+}
+
+.remediation-counts dd {
+  margin: 0;
+  color: var(--run-broken);
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(32px, 5vw, 52px);
+  font-size: clamp(3.15rem, 8.5vw, 7rem);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  color: var(--text-bright);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: 16px;
+  line-height: .88;
+  letter-spacing: -.035em;
 }
-.wow-header h2 .gradient {
-  background: linear-gradient(135deg, #00d9ff 0%, #b388ff 50%, #ff7a3d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+
+.remediation-counts .is-clear dd {
+  color: var(--run-clear);
 }
-.wow-header p {
-  font-size: 17px;
-  color: var(--text-dim);
-  max-width: 680px;
-  margin: 0 auto;
+
+.remediation-cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(3px, .48vw, 7px);
+  margin-top: .9rem;
 }
-.wow-gif-container {
-  max-width: 920px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
+
+.remediation-cells i {
+  display: block;
+  height: clamp(11px, 1.7vw, 23px);
+  border-radius: 2px;
+  background: var(--run-broken);
 }
-.wow-gif-frame {
-  background: var(--code-bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4),
-              0 0 80px rgba(0, 217, 255, 0.08);
+
+.is-clear .remediation-cells i {
+  border: 1px solid #6b8e60;
+  background: #183021;
 }
-.wow-gif-frame-header {
-  padding: 12px 20px;
-  background: rgba(255,255,255,0.03);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 12px;
+
+.remediation-evidence {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  margin-top: clamp(2rem, 5vw, 4.25rem);
+  padding-top: clamp(1.3rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--run-border);
 }
-.wow-gif-frame-dots {
-  display: flex;
-  gap: 6px;
+
+.remediation-recording {
+  margin: 0;
+  min-width: 0;
+  scroll-margin-top: 80px;
 }
-.wow-gif-frame-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
+
+.remediation-recording figcaption,
+.remediation-health h3 {
+  margin: 0 0 .75rem;
+  color: #f4f8f3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 700;
 }
-.wow-gif-frame-dot.r { background: #ff5f57; }
-.wow-gif-frame-dot.y { background: #febc2e; }
-.wow-gif-frame-dot.g { background: #28c840; }
-.wow-gif-frame-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  color: var(--text-dim);
-}
-.wow-gif-frame-tag {
-  margin-left: auto;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--glm);
-  padding: 4px 10px;
-  background: rgba(179, 136, 255, 0.1);
-  border: 1px solid rgba(179, 136, 255, 0.3);
-  border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.wow-gif {
+
+.remediation-recording video {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  background: #0a0a0e;
+  aspect-ratio: 924 / 624;
+  border: 1px solid var(--run-border);
+  border-radius: .65rem;
+  background: #080d0b;
 }
-.wow-challenges {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-top: 32px;
-  position: relative;
-  z-index: 2;
-}
-@media (max-width: 900px) {
-  .wow-challenges { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 500px) {
-  .wow-challenges { grid-template-columns: 1fr; }
-}
-.wow-challenge {
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  text-align: center;
-  transition: all 0.3s;
-}
-.wow-challenge:hover {
-  border-color: var(--k8sgpt);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 217, 255, 0.1);
-}
-.wow-challenge-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--k8sgpt);
-  letter-spacing: 0.1em;
-  margin-bottom: 8px;
-}
-.wow-challenge-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  margin: 0 auto 10px;
+
+.remediation-media-links {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  font-size: 14px;
-  color: white;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  font-size: .86rem;
 }
-.wow-challenge-title {
-  font-size: 13px;
+
+.remediation-health table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--run-text);
+  table-layout: fixed;
+  font-size: clamp(.82rem, 1.1vw, .96rem);
+}
+
+.remediation-health :is(th, td) {
+  padding: .65rem .2rem;
+  border-bottom: 1px solid var(--run-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.remediation-health thead th {
+  color: var(--run-muted);
+}
+
+.remediation-health thead th:first-child {
+  width: 52%;
+}
+
+.remediation-health tbody th {
+  color: #f4f8f3;
   font-weight: 600;
-  color: var(--text-bright);
-  margin-bottom: 4px;
-  font-family: 'Space Grotesk', sans-serif;
 }
-.wow-challenge-desc {
-  font-size: 11px;
-  color: var(--text-dim);
-  line-height: 1.4;
+
+.remediation-health tbody td:last-child {
+  color: var(--run-clear);
+  font-weight: 650;
+}
+
+.remediation-health small {
+  display: block;
+  margin-top: .2rem;
+  color: var(--run-muted);
+}
+
+@media (max-width: 760px) {
+  .remediation-overview,
+  .remediation-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #remediate-demo .container {
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .remediation-actions .remediation-launch { transition: none; }
 }
 
 /* =====================================================================
@@ -2157,74 +2246,88 @@ nav.topnav ul a:hover { color: var(--text-bright); }
 <!-- ===================================================================
      REMEDIATION DEMO — 8 findings driven to 0 with real kubectl writes
      =================================================================== -->
-<section class="section wow-section" id="remediate-demo">
+<section id="remediate-demo" aria-labelledby="remediation-title">
   <div class="container">
-    <div class="wow-header">
-      <div class="wow-badge">
-        <span class="dot"></span>
-        RECORDED LIVE · REAL kubectl WRITES
-      </div>
-      <h2>
-        <span class="gradient">8 findings.</span><br>
-        Then 0.
-      </h2>
-      <p>
-        Real <span class="mono">kubectl</span> remediation, end to end. k8sgpt reports 8 findings
-        against the simulated <span class="mono">payment-prod</span> cluster,
-        <span class="mono">scripts/remediate.sh</span> applies real writes through the Kubernetes
-        API — <span class="mono">set image</span>, <span class="mono">patch</span>,
-        <span class="mono">cordon</span>, <span class="mono">drain</span>,
-        <span class="mono">create service</span>, <span class="mono">apply</span> — and the same
-        scan comes back with 0. Nothing is replayed: the mock reconciles the writes and k8sgpt
-        re-derives the result.
-      </p>
-    </div>
-
-    <div class="wow-gif-container">
-      <div class="wow-gif-frame">
-        <div class="wow-gif-frame-header">
-          <div class="wow-gif-frame-dots">
-            <span class="wow-gif-frame-dot r"></span>
-            <span class="wow-gif-frame-dot y"></span>
-            <span class="wow-gif-frame-dot g"></span>
-          </div>
-          <span class="wow-gif-frame-title">agentic-devops: ~/demo · ./run.sh remediate</span>
-          <span class="wow-gif-frame-tag">LIVE RECORDING</span>
+    <div class="remediation-overview">
+      <div class="remediation-intro">
+        <h2 id="remediation-title">From eight findings to zero</h2>
+        <p>
+          K8sGPT scans the simulated <code>payment-prod</code> cluster. Real
+          <code>kubectl</code> writes repair its state, and a second run of the same
+          analyzer finds no remaining issues.
+        </p>
+        <div class="remediation-actions">
+          <a class="remediation-launch" href="#k8sgpt-live">
+            Try the interactive scan
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
+          </a>
+          <a href="#remediation-recording">Watch the recorded run</a>
         </div>
-        <img class="wow-gif" src="gifs/remediate.gif" alt="Real kubectl remediation: 8 k8sgpt findings driven to 0" loading="lazy">
+        <details>
+          <summary>What the repair runs</summary>
+          <p>
+            <code>scripts/remediate.sh</code> sends <code>set image</code>, <code>patch</code>,
+            <code>cordon</code>, <code>drain</code>, <code>create service</code>, and
+            <code>apply</code> through the Kubernetes API. The simulated control plane
+            reconciles those writes before K8sGPT scans again.
+          </p>
+        </details>
       </div>
+
+      <figure class="remediation-result">
+        <figcaption>Recorded K8sGPT findings</figcaption>
+        <dl class="remediation-counts">
+          <div>
+            <dt>Before repair</dt>
+            <dd>
+              8
+              <div class="remediation-cells" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </dd>
+          </div>
+          <div class="is-clear">
+            <dt>After repair</dt>
+            <dd>
+              0
+              <div class="remediation-cells" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </figure>
     </div>
 
-    <div class="wow-challenges">
-      <div class="wow-challenge">
-        <div class="wow-challenge-num">K8SGPT</div>
-        <div class="wow-challenge-icon" style="background: linear-gradient(135deg, #326ce5, #5b9bff)">1</div>
-        <div class="wow-challenge-title">Findings</div>
-        <div class="wow-challenge-desc">8 → 0 (same command, before and after)</div>
-      </div>
-      <div class="wow-challenge">
-        <div class="wow-challenge-num">/_DEMO/HEALTH</div>
-        <div class="wow-challenge-icon" style="background: linear-gradient(135deg, #b388ff, #7c5cff)">2</div>
-        <div class="wow-challenge-title">Pods ready</div>
-        <div class="wow-challenge-desc">0/2 → 2/2</div>
-      </div>
-      <div class="wow-challenge">
-        <div class="wow-challenge-num">/_DEMO/HEALTH</div>
-        <div class="wow-challenge-icon" style="background: linear-gradient(135deg, #00d9ff, #00ffa3)">3</div>
-        <div class="wow-challenge-title">Deployments available</div>
-        <div class="wow-challenge-desc">0/2 → 2/2</div>
-      </div>
-      <div class="wow-challenge">
-        <div class="wow-challenge-num">/_DEMO/HEALTH</div>
-        <div class="wow-challenge-icon" style="background: linear-gradient(135deg, #ff7a3d, #ff3d6e)">4</div>
-        <div class="wow-challenge-title">worker-3 DiskPressure</div>
-        <div class="wow-challenge-desc">True → False (cordon + drain)</div>
-      </div>
-      <div class="wow-challenge">
-        <div class="wow-challenge-num">/_DEMO/HEALTH</div>
-        <div class="wow-challenge-icon" style="background: linear-gradient(135deg, #00ffa3, #00d9ff)">5</div>
-        <div class="wow-challenge-title">payment-data-pvc</div>
-        <div class="wow-challenge-desc">Pending → Bound (StorageClass recreated)</div>
+    <div class="remediation-evidence">
+      <figure class="remediation-recording" id="remediation-recording">
+        <figcaption>Terminal recording <code>./run.sh remediate</code></figcaption>
+        <video controls playsinline preload="none" width="924" height="624"
+          poster="assets/remediate-poster.webp" aria-label="Terminal recording of the scan, repair, and clean rescan">
+          <source src="assets/remediate.mp4" type="video/mp4">
+          <a href="gifs/remediate.gif">Watch the original remediation GIF</a>
+        </video>
+        <div class="remediation-media-links">
+          <a href="gifs/remediate.gif">Original GIF</a>
+          <a href="recordings/remediate.cast">Terminal cast</a>
+        </div>
+      </figure>
+
+      <div class="remediation-health">
+        <h3 id="remediation-health-title">Recorded cluster health</h3>
+        <table aria-labelledby="remediation-health-title">
+          <thead>
+            <tr><th scope="col">Signal</th><th scope="col">Before</th><th scope="col">After</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pods ready</th><td>0/2</td><td>2/2</td></tr>
+            <tr><th scope="row">Deployments available</th><td>0/2</td><td>2/2</td></tr>
+            <tr><th scope="row"><code>worker-3</code> DiskPressure <small>Cordon and drain</small></th><td>True</td><td>False</td></tr>
+            <tr><th scope="row"><code>payment-data-pvc</code> <small>StorageClass recreated</small></th><td>Pending</td><td>Bound</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
