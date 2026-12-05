@@ -9,12 +9,14 @@ import json
 import time
 import sys
 import os
+from http.server import BaseHTTPRequestHandler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import _lib  # type: ignore  # noqa: E402
+from _http import preflight, write_response  # noqa: E402
 
 
 def _build_response(status: int, body: dict) -> dict:
@@ -24,14 +26,14 @@ def _build_response(status: int, body: dict) -> dict:
             "Content-Type": "application/json",
             "Cache-Control": "no-store",
             "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+            "Access-Control-Allow-Methods": "POST, OPTIONS",
             "Access-Control-Allow-Headers": "Content-Type",
         },
         "body": json.dumps(body, default=str),
     }
 
 
-def handler(request=None):
+def respond():
     started_at = time.perf_counter()
     try:
         response = _lib.build_remediate_response(
@@ -44,27 +46,11 @@ def handler(request=None):
             "exception_type": type(e).__name__,
         })
 
+class handler(BaseHTTPRequestHandler):
+    allowed_methods = "POST, OPTIONS"
 
-try:
-    from vercel_functions import Request, Response  # type: ignore
+    def do_POST(self):
+        write_response(self, respond())
 
-    async def POST(request: Request) -> Response:
-        result = handler(request)
-        return Response(
-            status_code=result["statusCode"],
-            headers=result["headers"],
-            body=result["body"],
-            media_type="application/json",
-        )
-
-    async def OPTIONS(request: Request) -> Response:
-        return Response(
-            status_code=204,
-            headers={
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Methods": "POST, OPTIONS",
-                "Access-Control-Allow-Headers": "Content-Type",
-            },
-        )
-except ImportError:
-    pass
+    def do_OPTIONS(self):
+        preflight(self)
