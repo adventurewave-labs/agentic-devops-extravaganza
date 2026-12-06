@@ -2,6 +2,11 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "framework": null,
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "{api/_http.py,api/_lib.py,scripts/cluster_fixtures.py,scripts/cluster_state.py}"
+    }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
